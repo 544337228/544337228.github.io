@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智洁宠物饮水器</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/loaders/GLTFLoader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.132.2/examples/js/loaders/FBXLoader.js"></script>
+    <!-- Rhino3dm.js 用于加载.3dm文件 -->
+    <script src="https://cdn.jsdelivr.net/npm/rhino3dm@0.15.0-beta/rhino3dm.min.js"></script>
+</head>
+<body>
+    <div id="app">
+        <header>
+            <h1>智洁宠物饮水器</h1>
+        </header>
+        <nav>
+            <ul>
+                <li><a href="#dashboard" class="nav-link active">首页</a></li>
+                <li><a href="#history" class="nav-link">历史记录</a></li>
+                <li><a href="#trend" class="nav-link">趋势分析</a></li>
+                <li><a href="#clinic" class="nav-link">就近诊所</a></li>
+            </ul>
+        </nav>
+        <main>
+            <section id="dashboard" class="page active">
+                <h2>实时监控</h2>
+                <div class="product-showcase">
+                    <div class="product-carousel">
+                        <img src="宠物饮水器图库/mmexport1772868682557.jpg" alt="宠物饮水器" class="product-image">
+                        <img src="宠物饮水器图库/mmexport1772868684921.jpg" alt="宠物饮水器" class="product-image">
+                        <img src="宠物饮水器图库/mmexport1772868687464.jpg" alt="宠物饮水器" class="product-image">
+                        <img src="宠物饮水器图库/mmexport1772868689608.jpg" alt="宠物饮水器" class="product-image">
+                        <img src="宠物饮水器图库/mmexport1772868692288.jpg" alt="宠物饮水器" class="product-image">
+                    </div>
+                </div>
+                <div class="model-showcase">
+                    <h3>3D模型展示</h3>
+                    <div id="model-container"></div>
+                    <p>拖动鼠标可以自由转动模型，滚轮可以缩放</p>
+                </div>
+                <div class="dashboard-cards">
+                    <div class="card">
+                        <h3>饮水次数</h3>
+                        <div class="card-value" id="drink-count">0</div>
+                        <div class="card-unit">次/天</div>
+                    </div>
+                    <div class="card">
+                        <h3>饮水量</h3>
+                        <div class="card-value" id="drink-volume">0</div>
+                        <div class="card-unit">ml</div>
+                    </div>
+                    <div class="card">
+                        <h3>TDS值</h3>
+                        <div class="card-value" id="tds-value">0</div>
+                        <div class="card-unit">ppm</div>
+                    </div>
+                    <div class="card">
+                        <h3>健康状态</h3>
+                        <div class="card-value" id="health-status">正常</div>
+                        <div class="card-status normal">正常</div>
+                    </div>
+                </div>
+                <div class="control-buttons">
+                    <button class="control-btn" id="add-water">一键加水</button>
+                    <button class="control-btn" id="change-water">换水</button>
+                    <button class="control-btn" id="clean">清洁</button>
+                </div>
+            </section>
+            <section id="history" class="page">
+                <h2>历史记录</h2>
+                <div class="history-header">
+                    <div class="calendar-container">
+                        <input type="date" id="date-picker">
+                        <button id="view-date">查看</button>
+                    </div>
+                    <div class="product-feature">
+                        <img src="宠物饮水器图库/mmexport1772868694370.jpg" alt="智能记录" class="feature-image">
+                        <p>智能记录每一次饮水数据，让您随时了解宠物的饮水习惯</p>
+                    </div>
+                </div>
+                <div class="history-list">
+                    <h3>历史记录列表</h3>
+                    <ul id="history-items">
+                        <!-- 历史记录将通过JavaScript动态添加 -->
+                    </ul>
+                </div>
+            </section>
+            <section id="trend" class="page">
+                <h2>趋势分析</h2>
+                <div class="trend-header">
+                    <div class="product-feature">
+                        <img src="宠物饮水器图库/mmexport1772868696943.jpg" alt="数据分析" class="feature-image">
+                        <p>智能分析饮水趋势，帮助您更好地了解宠物的健康状况</p>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-item">
+                        <h3>饮水次数折线图</h3>
+                        <canvas id="drink-chart"></canvas>
+                    </div>
+                    <div class="chart-item">
+                        <h3>每日饮水量折线图</h3>
+                        <canvas id="volume-chart"></canvas>
+                    </div>
+                    <div class="chart-item">
+                        <h3>饮水情况占比</h3>
+                        <canvas id="pie-chart"></canvas>
+                    </div>
+                </div>
+            </section>
+            <section id="clinic" class="page">
+                <h2>就近诊所</h2>
+                <div class="clinic-header">
+                    <div class="product-feature">
+                        <img src="宠物饮水器图库/mmexport1772868704926.jpg" alt="就近诊所" class="feature-image">
+                        <p>一键查看附近宠物诊所，为您的宠物健康保驾护航</p>
+                    </div>
+                </div>
+                <div class="clinic-list" id="clinic-items">
+                    <!-- 诊所列表将通过JavaScript动态添加 -->
+                </div>
+            </section>
+        </main>
+        <footer>
+            <p>© 2026 智洁宠物饮水器</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
